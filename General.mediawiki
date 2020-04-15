@@ -1,3 +1,7 @@
+Reference:
+* [https://api.emberjs.com/ember/release API]
+* [https://www.balinterdi.com/rock-and-roll-with-emberjs/ R&R book]
+
 Main objects:
 * components :
 * controllers :
