@@ -8,8 +8,17 @@ Main objects:
 * models :
 * routes :
 * styles: CSS
-* templates: handlebars
-
+** can include CSS library (eg Tailwind)
+* templates: 
+** engine: glimmer (handlebars-compatible)
+** helpers:
+*** each
+*** array:
+*** hash: create POJO
+* build:
+** bundle: broccoli put all code js file
+** config file is  ember-cli-build.js
+** include post-CSS config
 
 = CLI =
 List:
