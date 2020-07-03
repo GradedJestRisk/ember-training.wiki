@@ -1,0 +1,5 @@
+Token is stored in localStorage by default
+
+[https://github.com/simplabs/ember-simple-auth/tree/3.1.0-beta.0#readme API]
+
+If the application does not define a session store, the adaptive store which uses localStorage if that is available or a cookie if it is not, will be used by default.
