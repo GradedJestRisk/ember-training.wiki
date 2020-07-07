@@ -1,3 +1,9 @@
+= General =
+Access data (not in store) by console
+<code>Ember.Application.NAMESPACES_BY_ID['pix-orga'].__container__.lookup('service:currentUser').prescriber.fullName</code>
+
+
+= Ember simple Auth =
 Token is stored in localStorage by default
 
 [https://github.com/simplabs/ember-simple-auth/tree/3.1.0-beta.0#readme API]
