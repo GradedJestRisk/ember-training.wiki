@@ -1,0 +1,2 @@
+Plugin:
+* install: <code>ember install <PLUGIN_NAME></code>
