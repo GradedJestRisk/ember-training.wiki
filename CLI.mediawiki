@@ -1,2 +1,8 @@
-Plugin:
-* install: <code>ember install <PLUGIN_NAME></code>
+Handful:
+* start development mode: <code>ember serve</code>
+* install plugin : <code>ember install <PLUGIN_NAME></code>
+* generate route: <code>ember generate route <ROUTE_NAME></code>
+
+Shortcut:
+* serve: s
+* generate: g
