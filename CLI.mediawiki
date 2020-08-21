@@ -3,7 +3,9 @@ Handful:
 * install plugin : <code>ember install <PLUGIN_NAME></code>
 * generate 
 ** route: <code>ember generate route <ROUTE_NAME></code> (also add route to the router, generate a template and a unit test)
-** tempate: <code>ember generate template <TEMPLATE_NAME></code>
+** template: <code>ember generate template <TEMPLATE_NAME></code>
+** component: <code>ember generate component <COMPONENT_NAME></code> (generate template only, add --with-component-class to get js)
+
 
 Shortcut:
 * serve: s
