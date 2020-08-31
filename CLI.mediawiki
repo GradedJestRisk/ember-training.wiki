@@ -1,6 +1,6 @@
 Handful:
 * start development mode: <code>ember serve</code>
-* install plugin : <code>ember install <PLUGIN_NAME></code>
+* install add-on : <code>ember install <ADDON_NAME></code>
 * generate 
 ** route: <code>ember generate route <ROUTE_NAME></code> (also add route to the router, generate a template and a unit test)
 ** template: <code>ember generate template <TEMPLATE_NAME></code>
