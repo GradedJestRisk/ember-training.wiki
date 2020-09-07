@@ -1,3 +1,8 @@
+Data retrieval modes (like ORM):
+* lazy-loading (default): load as late as possible. As action is asynchronous, take care to use await to access such resources. 
+* eager loading: load a early as possible. Will do a full graph traversal, so take care not include links that can make entire database to be retrieved
+
+
 Any store renewal from Back-Office (except store.query) cause any existing store record to be removed if it's not present again in the response (following relationship/includes link). 
 
 TLDR:
