@@ -2,9 +2,13 @@ Handful:
 * start development mode: <code>ember serve</code>
 * install add-on : <code>ember install <ADDON_NAME></code>
 * generate 
-** route: <code>ember generate route <ROUTE_NAME></code> (also add route to the router, generate a template and a unit test)
-** template: <code>ember generate template <TEMPLATE_NAME></code>
-** component: <code>ember generate component <COMPONENT_NAME></code> (generate template only, add --with-component-class to get js)
+** route-based
+*** route: <code>ember generate route <ROUTE_NAME></code> (also add route to the router, generate a template and a unit test)
+*** template: <code>ember generate template <TEMPLATE_NAME></code>
+*** controller: <code>ember generate controller <PATH>/<CONTROLLER_NAME></code>
+** component-based
+*** template: <code>ember generate component <COMPONENT_NAME></code>
+*** component: <code>ember generate component --with-component-class <COMPONENT_NAME></code> 
 
 
 Shortcut:
