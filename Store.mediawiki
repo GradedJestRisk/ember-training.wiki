@@ -1,0 +1,5 @@
+Any store renewal from Back-Office (except store.query) cause any existing store record to be removed if it's not present again in the response (following relationship/includes link). 
+
+TLDR:
+* paginated resources must never be in store
+* all other data should always been loaded 
