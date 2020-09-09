@@ -1,0 +1,10 @@
+Steps:
+- add sourcemap: in <code>ember-cli-build.js</code> => add  <code> sourcemaps: {enabled: true}, </ccde>
+- optional: add <code> debugger </code> in source file or <code>console.dir(<OBJECT>)</code>
+- load application
+- open debugger
+- optional: open source in asset/<APPLICATION> and add breakpoint
+- perform action in application
+- check breakpoint is reached
+- in console or debugger, click on object, then prototype, then on property name followed by >>
+- you get the value
