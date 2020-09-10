@@ -1,41 +1,37 @@
 == Unit ==
 
 === component ===
-class
+Scope: class
 
-call component external method (interface) and check side-effect
+Call component external method (interface) and check side-effect
 * exposed state (used by template)
 * method calls to outside (stubbed), eg controller
 
+Use:
+* instantiate component with lookup <code> component = this.owner.lookup('<DIRECTORY>/<COMPONENT>');</code>
+* stub all dependencies
+** usual: store and router
+<pre>
+component.store = sinon.stub();
+component.router = sinon.stub();
+</pre>
+** session
+<pre>
+sessionStub = {
+   authenticate: sinon.stub().resolves(),
+   get: sinon.stub().returns(<VALUE>);
+   set: sinon.stub(),
+};
+</pre>
+* call component: <code>await component.<METHOD>();</code>
+* check:
+** state mutation: <code> expect(component.<PROPERTY>).to.be.false;</code>
+** side-effect:  <code>sinon.assert.calledWith(component.router.replaceWith, expectedRouteName);</code>
 
 == Integration ==
 
-=== component ===
-class + template
+=== UI helpers ===
 
-use:
-* instantiate component with lookup
-* render with arguments
- 
-== Acceptance ==
-
-== Faking API - Mirage ==
-
-Define response:
-* unconditionally using <code></code>
-* conditionally using <code></code>
-* unconditionnaly in test using <code> return new Response(<HTTP_STATUS>, {}, <ERROR>);</code> with <code>import { Response } from 'ember-cli-mirage';</code> 
-
-Create element from test
-<code>const <OBJECT> = server.create(<MODEL>, <VALUE>);</code>
-
-== setup test==
-<code>
-import { setupApplicationTest } from 'ember-mocha';
-import { setupMirage } from 'ember-cli-mirage/test-support';
-</code>
-
-== Test code ==
 Most code comes from @ember/test-helpers 
 
 Selector:
@@ -56,3 +52,91 @@ Assertion:
 * element exists:  <code>expect(find(<SELECTOR>)).to.exist; </code>
 * element contains: <code>expect(find(<SELECTOR>).textContent).to.equal(<VALUE>);
  
+
+=== component ===
+Scope: class + template
+
+Steps:
+* import
+<pre>
+import hbs from 'htmlbars-inline-precompile';
+import { click, fillIn, render, find } from '@ember/test-helpers';
+</pre>
+* instantiate component with lookup <code> component = this.owner.lookup('<DIRECTORY>/<COMPONENT>');</code>
+* render 
+** simple: <code>await render(hbs`{{<DIRECTORY>/<COMPONENT>}}`);</code>
+** with stubbed argument: 
+<pre>
+const <STUB> = sinon.stub();
+this.set('<ARGUMENT_NAME>', <STUB>);
+await render(hbs`<DIRECTORY>::<COMPONENT> @<ARGUMENT_NAME>={{this.<ARGUMENT_NAME>}}`);
+</pre>
+* assert with UI helpers
+ 
+== Acceptance ==
+
+=== test ===
+Scope: user scenario through several routes (only API faked for performance issues)
+
+List:
+* start with visit
+** special need: encode JWT token in URL
+<pre> 
+const <TOKEN> = 'aaa.' +  btoa('{ <...PROPERTIES>, "source":"external","iat":1545321469,"exp":4702193958}') + '.bbb';
+await visit(`<BASE_URL>?<PARAMETER_NAME>=${<TOKEN>}`);
+</pre>
+
+* stub 
+* use UI helpers
+
+
+
+
+=== Faking API - Mirage ===
+
+==== Define response ====
+
+List:
+* for all tests, in Mirage <code>config.js</code> file:
+** unconditionally using <code>config.<VERB>('<URL>', () => new Response(<HTTP_STATUS_CODE>));</code>
+** conditionally using 
+<pre>
+config.<VERB>('<URL>', (schema, request) => {
+  // retrieve from DB
+  const <OBJECT> =  schema.<MODEL>.find(request.params.<ID>);
+
+   // return object
+   return <OBJECT>
+}
+</pre>
+* in a single test, unconditionnaly 
+<pre> 
+import { Response } from 'ember-cli-mirage';
+(..)
+this.server.<VERB>(<URL>, () => {
+   new Response(<HTTP_STATUS>, {}, <ERROR>);
+});
+</pre>
+
+==== Modify an object in DB ====
+List:
+* in Mirage
+<pre>
+config.<VERB>('<URL>', (schema, request) => {
+  // retrieve from DB
+  const <OBJECT> =  schema.<MODEL>.find(request.params.<ID>);
+ 
+  // update DB
+  const body = JSON.parse(request.requestBody);
+  <OBJECT>.update({ <PROPERTY> : body.data.attributes.<PROPERTY> });
+
+  (...)
+}
+</pre>
+* from test: <code>const <OBJECT> = server.create(<MODEL>, <VALUE>);</code>
+
+== setup test==
+<pre>
+import { setupApplicationTest } from 'ember-mocha';
+import { setupMirage } from 'ember-cli-mirage/test-support';
+</pre>
