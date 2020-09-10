@@ -1,0 +1,58 @@
+== Unit ==
+
+=== component ===
+class
+
+call component external method (interface) and check side-effect
+* exposed state (used by template)
+* method calls to outside (stubbed), eg controller
+
+
+== Integration ==
+
+=== component ===
+class + template
+
+use:
+* instantiate component with lookup
+* render with arguments
+ 
+== Acceptance ==
+
+== Faking API - Mirage ==
+
+Define response:
+* unconditionally using <code></code>
+* conditionally using <code></code>
+* unconditionnaly in test using <code> return new Response(<HTTP_STATUS>, {}, <ERROR>);</code> with <code>import { Response } from 'ember-cli-mirage';</code> 
+
+Create element from test
+<code>const <OBJECT> = server.create(<MODEL>, <VALUE>);</code>
+
+== setup test==
+<code>
+import { setupApplicationTest } from 'ember-mocha';
+import { setupMirage } from 'ember-cli-mirage/test-support';
+</code>
+
+== Test code ==
+Most code comes from @ember/test-helpers 
+
+Selector:
+* tag type: none ()
+* CSS class: dot (.)
+* ID: hash (#)
+* property: bracket ([]) <code>[<KEY>=<VALUE>)</code>
+
+Action:
+* go to URL: <code>await emberVisit(<URL>)</code> 
+* click button: <code>await click(<SELECTOR>)</code> 
+* enter text: <code>await fillIn(<SELECTOR>, <VALUE>)</code> 
+* select in drop-down list:
+
+Assertion:
+* URL is: <code>expect(currentURL().to.equal(<URL>);</code>
+* text exists:  <code>expect(contains(<TEXT>)).to.exist; </code>
+* element exists:  <code>expect(find(<SELECTOR>)).to.exist; </code>
+* element contains: <code>expect(find(<SELECTOR>).textContent).to.equal(<VALUE>);
+ 
