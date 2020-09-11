@@ -2,6 +2,8 @@ Handful:
 * start development mode: <code>ember serve</code>
 * install add-on : <code>ember install <ADDON_NAME></code>
 * generate 
+** project:
+** without VCS (git): <code>ember new <APP-NAME> --no-welcome --skip-git</code>
 ** route-based
 *** route: <code>ember generate route <ROUTE_NAME></code> (also add route to the router, generate a template and a unit test)
 *** template: <code>ember generate template <TEMPLATE_NAME></code>
