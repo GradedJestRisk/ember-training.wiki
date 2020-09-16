@@ -17,3 +17,24 @@ Install (done by default when generating project by ember-cli):
 </pre>
 
 == templates ==
+Use [https://github.com/ember-template-lint/ember-template-lint], installed by default by ember-cli.
+
+=== install ===
+Edit <code>.template-lintrc.js</code> file:
+* use [https://github.com/ember-template-lint/ember-template-lint/blob/master/lib/config/recommended.js default rule values] by specifying <code>extends: 'recommended'</code>
+* override any default value with <code>rules</code>
+
+<pre>
+module.exports = {
+  extends: 'recommended',
+
+  rules: {
+    'link-href-attributes': false,
+    'no-html-comments': false
+  },
+};
+</pre>
+
+=== CLI ===
+List:
+* override a rule like eslint: <code>npx ember-template-lint --no-config-path <FILE> --rule 'no-implicit-this:["error", { "allow": ["some-helper"] }]'</code>
