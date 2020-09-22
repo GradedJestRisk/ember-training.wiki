@@ -1,4 +1,10 @@
-= editorconfig =
+= General =
+Tools:
+* basic settings: use <code> editorconfig </code> module  
+* ember classes: use <code> eslint-plugin-ember </code> module
+* ember templates: use <code> ember-template-lint </code> module
+
+= basic - editorconfig =
 Used by default by <code>ember-cli</code>:
 * indent: 2 spaces
 * hbs: no newline end of file
@@ -18,12 +24,6 @@ indent_size = 2
 insert_final_newline = false
 
 </pre>
-
-
-= General =
-Custom rules:
-* ember classes: use <code> eslint-plugin-ember</code> module, rules [https://github.com/ember-cli/eslint-plugin-ember here]
-* ember templates: use <code>ember-template-lint</code> module
 
 = Classes (.js) - ember eslint plugin =
 
