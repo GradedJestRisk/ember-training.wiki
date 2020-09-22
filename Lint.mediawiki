@@ -38,10 +38,10 @@ Install (done by default when generating project by ember-cli):
   ],
 </pre>
 
-== templates (.hbs) - ember-template-lint module ==
+= templates (.hbs) - ember-template-lint module =
 Use [https://github.com/ember-template-lint/ember-template-lint], installed by default by ember-cli.
 
-=== install ===
+== install ==
 
 Steps:
 * install <code>npm install --save-dev ember-template-lint</code>
@@ -61,9 +61,9 @@ module.exports = {
 };
 </pre>
 
-=== CLI ===
+== CLI ==
 List:
 * lint, overriding configuraion by speciying a rule : <code>npx ember-template-lint --no-config-path <FILE> --rule 'no-implicit-this:["error", { "allow": ["some-helper"] }]'</code>
 
-=== prettier ==
+== prettier ==
 [https://github.com/ember-template-lint/ember-template-lint-plugin-prettier experimental plugin]
