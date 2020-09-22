@@ -20,12 +20,12 @@ insert_final_newline = false
 </pre>
 
 
-= ESLint =
+= General =
 Custom rules:
 * ember classes: use <code> eslint-plugin-ember</code> module, rules [https://github.com/ember-cli/eslint-plugin-ember here]
 * ember templates: use <code>ember-template-lint</code> module
 
-== classes ==
+= Classes (.js) - ember eslint plugin =
 
 Install (done by default when generating project by ember-cli):
 * install module in dev mode <code> npm install --save-dev eslint-plugin-ember </code>
@@ -38,18 +38,22 @@ Install (done by default when generating project by ember-cli):
   ],
 </pre>
 
-== templates ==
+== templates (.hbs) - ember-template-lint module ==
 Use [https://github.com/ember-template-lint/ember-template-lint], installed by default by ember-cli.
 
 === install ===
-Edit <code>.template-lintrc.js</code> file:
-* use [https://github.com/ember-template-lint/ember-template-lint/blob/master/lib/config/recommended.js default rule values] by specifying <code>extends: 'recommended'</code>
-* override any default value with <code>rules</code>
 
+Steps:
+* install <code>npm install --save-dev ember-template-lint</code>
+* configure:
+** open <code>.template-lintrc.js</code> file:
+** choose [https://github.com/ember-template-lint/ember-template-lint#presets presets], eg. * use [https://github.com/ember-template-lint/ember-template-lint/blob/master/lib/config/recommended.js default rule values] by specifying <code>extends: 'recommended'</code>
+** override any default value with <code>rules</code>
+
+Sample <code>.template-lintrc.js</code> file
 <pre>
 module.exports = {
   extends: 'recommended',
-
   rules: {
     'link-href-attributes': false,
     'no-html-comments': false
@@ -59,4 +63,7 @@ module.exports = {
 
 === CLI ===
 List:
-* override a rule like eslint: <code>npx ember-template-lint --no-config-path <FILE> --rule 'no-implicit-this:["error", { "allow": ["some-helper"] }]'</code>
+* lint, overriding configuraion by speciying a rule : <code>npx ember-template-lint --no-config-path <FILE> --rule 'no-implicit-this:["error", { "allow": ["some-helper"] }]'</code>
+
+=== prettier ==
+[https://github.com/ember-template-lint/ember-template-lint-plugin-prettier experimental plugin]
