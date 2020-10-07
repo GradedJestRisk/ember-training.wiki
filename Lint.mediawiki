@@ -39,7 +39,7 @@ Install (done by default when generating project by ember-cli):
 </pre>
 
 = templates (.hbs) - ember-template-lint module =
-Use [https://github.com/ember-template-lint/ember-template-lint], installed by default by ember-cli.
+Use [https://github.com/ember-template-lint/ember-template-lint ember-template-lint], installed by default by ember-cli.
 
 == install ==
 
