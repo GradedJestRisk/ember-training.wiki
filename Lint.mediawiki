@@ -47,7 +47,7 @@ Steps:
 * install <code>npm install --save-dev ember-template-lint</code>
 * configure:
 ** open <code>.template-lintrc.js</code> file:
-** choose [https://github.com/ember-template-lint/ember-template-lint#presets presets], eg. * use [https://github.com/ember-template-lint/ember-template-lint/blob/master/lib/config/recommended.js default rule values] by specifying <code>extends: 'recommended'</code>
+** choose [https://github.com/ember-template-lint/ember-template-lint#presets presets], eg. use [https://github.com/ember-template-lint/ember-template-lint/blob/master/lib/config/recommended.js default rule values] by specifying <code>extends: 'recommended'</code>
 ** override any default value with <code>rules</code>
 
 Sample <code>.template-lintrc.js</code> file
