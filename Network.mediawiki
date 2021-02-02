@@ -1,0 +1,4 @@
+List:
+* [https://api.emberjs.com/ember/release/classes/rsvp/methods?anchor=hash resolve several promises]
+** in array <code> rsvp.all </code>
+** in object <code> rsvp.hash </code>
