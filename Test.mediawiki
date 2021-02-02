@@ -93,6 +93,7 @@ await visit(`<BASE_URL>?<PARAMETER_NAME>=${<TOKEN>}`);
 
 
 === Faking API - Mirage ===
+Install ember-cli-mirage
 
 ==== Define response ====
 
