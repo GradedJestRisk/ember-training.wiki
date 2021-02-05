@@ -1,6 +1,12 @@
 = Overview =
 [https://guides.emberjs.com/release/models/ Overview]
 
+Ember data relationship:
+* 1:1: <code>belongsTo</code>
+* 1:N: <code>hasMany</code>
+* N:N: <code>hasMany</code>
+
+
 
 = Paging =
 Data retrieval modes (like ORM):
