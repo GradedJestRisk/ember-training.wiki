@@ -8,3 +8,14 @@ Any store renewal from Back-Office (except store.query) cause any existing store
 TLDR:
 * paginated resources must never be in store
 * all other data should always been loaded 
+
+= plug to API =
+Use an adapter on matching level (eg. application)
+<pre>
+import JSONAPIAdapter from '@ember-data/adapter/json-api';
+import DataAdapterMixin from 'ember-simple-auth/mixins/data-adapter-mixin';
+
+export default class Application extends JSONAPIAdapter.extend(DataAdapterMixin) {
+  host = 'http://myapi.foo.bar:3000';
+}
+</pre>
