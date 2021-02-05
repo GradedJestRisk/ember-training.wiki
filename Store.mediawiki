@@ -10,7 +10,7 @@ TLDR:
 * all other data should always been loaded 
 
 = plug to API =
-Use an adapter on matching level (eg. application)
+Use an adapter on matching level (eg. on application, in file <code>app/adapters/application.js</code>)
 <pre>
 import JSONAPIAdapter from '@ember-data/adapter/json-api';
 import DataAdapterMixin from 'ember-simple-auth/mixins/data-adapter-mixin';
