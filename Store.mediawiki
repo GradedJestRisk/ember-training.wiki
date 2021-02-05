@@ -1,3 +1,8 @@
+= Overview =
+[https://guides.emberjs.com/release/models/ Overview]
+
+
+= Paging =
 Data retrieval modes (like ORM):
 * lazy-loading (default): load as late as possible. As action is asynchronous, take care to use await to access such resources. 
 * eager loading: load a early as possible. Will do a full graph traversal, so take care not include links that can make entire database to be retrieved
