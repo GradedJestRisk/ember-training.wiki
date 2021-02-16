@@ -14,5 +14,5 @@ Handful:
 
 
 Shortcut:
-* serve: s
-* generate: g
+* serve: <code>s</code>
+* generate: <code>g</code>
